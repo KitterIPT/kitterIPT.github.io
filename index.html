@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bé Ellie ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-red: #d64d55;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            /* Updated No Button Color to be visible but secondary */
+            --no-btn-bg: #4a4a4a; 
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background: url('img2.jpg') no-repeat center center fixed;
+            background-size: cover;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Entry Screen */
+        #entry-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('img1.jpg') no-repeat center center;
+            background-size: cover;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 85%;
+            text-align: center;
+        }
+
+        .heart-btn {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(214, 77, 85, 0.3);
+            animation: pulse 1.5s infinite;
+            margin-top: 20px;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--accent-red);
+            margin: 0 0 20px 0;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* UPDATED NO BUTTON STYLES */
+        .btn-no {
+            background-color: var(--no-btn-bg);
+            color: white;
+            border: 2px solid #ffffff;
+            padding: 10px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.15s ease-out;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: left 0.2s ease-out, top 0.2s ease-out;
+            z-index: 9999;
+        }
+
+        #celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 230, 233, 0.95);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="entry-gate">
+        <div class="glass-card">
+            <h1>Evening, you're finally out of bed hehe 🐔</h1>
+            <button class="heart-btn" onclick="unlockSite()">Love you❤️ </button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="glass-card">
+            <h1>Hey Bé Ellie cute...</h1>
+            <p>Ngày 14/2, cũng là một ngàn lẻ một ngày yêu nhau luôn.<br>
+               Cảm ơn bé vì bé luôn là đồng đội tốt nhất của anh!</p>
+            <p>Love you so much. Hope we always have fun together!!!<br>Happy Valentine's Day, my chicken!</p>
+            <p style="margin-top: 30px; color: var(--accent-red);">↓</p>
+        </div>
+    </div>
+
+    <div class="section" style="position: relative;">
+        <div class="glass-card">
+            <p>Mong bé luôn luôn vui vẻ bên anh...</p>
+            <h1>Will you be my Valentine?</h1>
+            <div style="height: 150px; width: 100%; position: relative; margin-top: 30px;">
+                <button class="btn-yes" onclick="sayYes()">YES! ❤️</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="celebration">
+        <div class="glass-card">
+            <h1>YAAAY! I love you! ❤️</h1>
+            <p>See you in ARAM tonight! 😘</p>
+            <div style="font-size: 5rem;">💑</div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function unlockSite() {
+            const gate = document.getElementById('entry-gate');
+            gate.style.opacity = '0';
+            setTimeout(() => { gate.style.display = 'none'; }, 1000);
+            music.play().catch(e => console.log("Audio play deferred"));
+        }
+
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            
+            // 1. Get Viewport Dimensions
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+
+            // 2. Define a "Play Zone" (Middle 60% of the screen)
+            // This keeps the button far away from the edges
+            const zoneWidth = vw * 0.6;
+            const zoneHeight = vh * 0.6;
+
+            // 3. Calculate the Start Point (Top-Left of the Play Zone)
+            const startX = (vw - zoneWidth) / 2;
+            const startY = (vh - zoneHeight) / 2;
+
+            // 4. Generate Random Coordinates within that Middle Zone
+            const randomX = startX + Math.random() * (zoneWidth - btn.offsetWidth);
+            const randomY = startY + Math.random() * (zoneHeight - btn.offsetHeight);
+
+            // 5. Apply Position as 'fixed' to stay relative to the screen, not the page
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('celebration').style.display = 'flex';
+            startConfetti();
+        }
+
+        function startConfetti() {
+            const emojis = ['❤️', '💖', '🌹', '✨', '💕'];
+            setInterval(() => {
+                const c = document.createElement('div');
+                c.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                c.style.position = 'fixed';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-50px';
+                c.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                c.style.animation = 'fall 3s linear forwards';
+                c.style.zIndex = '2000';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
